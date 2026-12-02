@@ -145,7 +145,7 @@ The workflow in `.github/workflows/release.yml` runs by itself on GitHub's serve
 3. It generates the Android project (`npx expo prebuild`) and builds the APK with Gradle.
 4. It attaches the APK and a SHA-256 checksum file to the release, and also saves them as a download on the workflow run.
 
-You can follow it under the **Actions** tab. A build takes about 15 to 25 minutes.
+You can follow it under the **Actions** tab. The first build takes about 30 to 45 minutes; later builds reuse the Gradle cache and are faster. The APK is built for 64-bit ARM phones (`arm64-v8a`), which covers Android phones from about 2017 on. It won't install on older 32-bit phones or on x86 emulators.
 
 ### Publishing a new release
 
